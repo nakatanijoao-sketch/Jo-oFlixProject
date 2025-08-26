@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>joaoflix</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #000;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #fff;
+        }
+
+        header {
+            background-color: #000;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #e50914;
+            letter-spacing: 3px;
+            user-select: none;
+        }
+
+        main {
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(150px,1fr));
+            gap: 20px;
+        }
+
+        .movie-card {
+            background-color: #111;
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+        }
+
+        .movie-poster {
+            width: 100%;
+            display: block;
+            aspect-ratio: 2 / 3;
+            object-fit: cover;
+        }
+
+        .movie-title {
+            padding: 10px;
+            font-size: 1rem;
+            text-align: center;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">JOÃO FLIX</div>
+    </header>
+    <main>
+        <h1>Filmes em Destaque</h1>
+        <div class="movies-grid" id="moviesGrid"></div>
+    </main>
+
+    <script>
+        // Array com 10 filmes aleatórios (nome + id para imagem)
+        const filmes = [
+            { titulo: "Aventura no Espaço", imgId: 1011 },
+            { titulo: "Mistério na Floresta", imgId: 1021 },
+            { titulo: "O Grande Resgate", imgId: 1031 },
+            { titulo: "Noite de Terror", imgId: 1041 },
+            { titulo: "Amor Proibido", imgId: 1051 },
+            { titulo: "Corrida Contra o Tempo", imgId: 1061 },
+            { titulo: "Heróis da Cidade", imgId: 1071 },
+            { titulo: "Viagem ao Desconhecido", imgId: 1081 },
+            { titulo: "Lendas do Passado", imgId: 1091 },
+            { titulo: "O Segredo Final", imgId: 1101 }
+        ];
+
+        const moviesGrid = document.getElementById('moviesGrid');
+
+        filmes.forEach(filme => {
+            const card = document.createElement('div');
+            card.classList.add('movie-card');
+
+            card.innerHTML = `
+                <img src="https://picsum.photos/id/${filme.imgId}/300/450" alt="${filme.titulo}" class="movie-poster" />
+                <div class="movie-title">${filme.titulo}</div>
+            `;
+
+            moviesGrid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
